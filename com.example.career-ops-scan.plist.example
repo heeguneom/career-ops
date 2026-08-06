@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd template for the daily scan (macOS).
+  1. Replace YOUR_USERNAME and the paths below.
+  2. Copy to ~/Library/LaunchAgents/com.example.career-ops-scan.plist
+  3. Load it:   launchctl load ~/Library/LaunchAgents/com.example.career-ops-scan.plist
+  Runs Mon-Fri at midnight (Weekday 1-5). Adjust StartCalendarInterval as needed.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.example.career-ops-scan</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>/Users/YOUR_USERNAME/career-ops/run-daily.sh</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>/Users/YOUR_USERNAME/career-ops/logs/launchd.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/YOUR_USERNAME/career-ops/logs/launchd.out.log</string>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer><key>Weekday</key><integer>1</integer></dict>
+		<dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer><key>Weekday</key><integer>2</integer></dict>
+		<dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer><key>Weekday</key><integer>3</integer></dict>
+		<dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer><key>Weekday</key><integer>4</integer></dict>
+		<dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer><key>Weekday</key><integer>5</integer></dict>
+	</array>
+</dict>
+</plist>

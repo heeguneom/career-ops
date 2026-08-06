@@ -1,0 +1,76 @@
+{
+  "_README": "Copy to data/profile-truth.json and fill in with YOUR details. This JSON is the 'ground truth' the deterministic scripts read: assess-fit.mjs (fit gate), draft-packet.sh (application answers), prefill.mjs (form pre-fill). profile.yml drives the scan/scoring; this file drives gating + packet + prefill. The onboarding agent can generate this from your resume. gates + gaps below are how you customize the fit gate to YOUR search — see CUSTOMIZATION.md.",
+
+  "identity": {
+    "name": "Your Name",
+    "email": "you@example.com",
+    "phone": "+1 555-555-5555",
+    "location": "City, ST",
+    "portfolio_url": "https://your-portfolio.example",
+    "linkedin_url": "https://www.linkedin.com/in/your-handle/",
+    "work_authorization": "e.g. US citizen / Green card / needs sponsorship",
+    "us_citizen": "yes/no",
+    "sponsorship_required": "yes/no",
+    "willing_to_relocate": "no"
+  },
+
+  "standard_answers": {
+    "salary_expectation_rule": "Use the posting's stated range; if none, answer with your target from profile.yml.",
+    "notice_period": "2 weeks",
+    "security_clearance": "none",
+    "gender": "NEEDS_HUMAN",
+    "race_ethnicity": "NEEDS_HUMAN",
+    "veteran_status": "NEEDS_HUMAN",
+    "disability": "NEEDS_HUMAN"
+  },
+
+  "positioning": {
+    "headline": "One-line positioning statement.",
+    "honest_gaps": [
+      "List skills/areas you're genuinely light on, phrased honestly. draft-packet.sh uses these to answer gap questions without bluffing."
+    ]
+  },
+
+  "employment": [
+    {
+      "title": "Your Title",
+      "company": "Company Name",
+      "company_desc": "one-line description",
+      "dates": "Start - Present",
+      "bullets": [
+        "Quantified achievement 1",
+        "Quantified achievement 2"
+      ]
+    }
+  ],
+
+  "skills": [
+    { "name": "Skill A", "aliases": ["synonym", "tool name"], "evidence": "where you used it" },
+    { "name": "Skill B", "aliases": [], "evidence": "" }
+  ],
+
+  "metrics": [
+    { "fact": "Headline metric with a number" }
+  ],
+
+  "projects": [
+    { "name": "Project", "action": "what you did", "result": "the outcome", "tech": ["tool", "tool"] }
+  ],
+
+  "gates": {
+    "_README": "The deterministic fit-gate knobs assess-fit.mjs reads. Defaults are permissive so nothing of yours is wrongly rejected. Tune to YOUR search.",
+    "comp_floor_k": 0,
+    "coverage_go": 0.75,
+    "coverage_review": 0.60,
+    "location_mode": "remote-anywhere",
+    "keep_metros": [],
+    "remote_ok": true,
+    "nonfit_title_terms": [],
+    "swe_knockout": false,
+    "years_experience": 0
+  },
+
+  "gaps": [
+    { "name": "A hard skill you LACK", "type": "hard", "aliases": ["term-in-JDs", "synonym"] }
+  ]
+}

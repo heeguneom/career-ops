@@ -1,0 +1,18 @@
+{
+  "name": "career-ops",
+  "version": "1.0.0",
+  "description": "Single source of truth for the three engines (job scan, resume creator, outreach) and how they run. Everything lives under `~/career-ops/`. Written 2026-07-02. Companion memory: `~/.claude/projects/-Users-gencandidate/memory/project_job_scan_automation.md`.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright-core": "^1.61.1"
+  }
+}

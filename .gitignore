@@ -1,0 +1,19 @@
+# === Personal data (never commit) ===
+data/*
+!data/profile.example.yml
+!data/profile-truth.example.json
+
+# === Browser profile used by the Playwright prefill step (sessions, cookies, extensions) ===
+.chrome-prefill/
+
+# === Generated at runtime ===
+output/
+logs/
+
+# === Node ===
+node_modules/
+
+# === OS / build artifacts ===
+.DS_Store
+*.pdf
+*.log

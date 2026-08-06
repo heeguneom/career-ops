@@ -1,0 +1,316 @@
+# Company watchlist for `scan all`.
+# Each entry: ats type + slug (the segment in the company's ATS URL).
+# enabled: false skips it. `note` is for humans only.
+#
+# ATS URL patterns the scanner uses:
+#   ashby         -> jobs.ashbyhq.com/{slug}
+#   greenhouse    -> job-boards.greenhouse.io/{slug}
+#   lever         -> jobs.lever.co/{slug}
+#   smartrecruiters -> jobs.smartrecruiters.com/{slug}
+#   generic       -> plain web search "{name} careers {role keywords}" (no clean ATS)
+
+companies:
+  # --- Tier 1: exact GTM-Engineer fit ---
+  - name: "LangChain"
+    ats: ashby
+    slug: langchain
+    enabled: true
+    note: "SF-onsite GTM Engineer target"
+  - name: "Sim"
+    ats: ashby
+    slug: sim
+    enabled: true
+    note: "Founding GTM Engineer, SF"
+  - name: "Clay"
+    ats: ashby
+    slug: claylabs
+    enabled: true
+    note: "Forward Deployed GTME"
+  - name: "Hightouch"
+    ats: greenhouse
+    slug: hightouch
+    enabled: true
+    note: "Go-to-Market Engineer, remote-US"
+  - name: "Cursor"
+    ats: ashby
+    slug: cursor
+    enabled: true
+  - name: "Cognition"
+    ats: ashby
+    slug: cognition
+    enabled: true
+    note: "GTM Operations"
+
+  # --- Frontier / scaled labs ---
+  - name: "OpenAI"
+    ats: generic
+    slug: ""
+    enabled: true
+    note: "GTM Innovation / RevOps / BDR ops roles at openai.com/careers"
+  - name: "Anthropic"
+    ats: greenhouse
+    slug: anthropic
+    enabled: true
+    note: "GTM Strategy & Operations"
+
+  # --- Tier 2: founding / early GTM Engineer ---
+  - name: "Revic"
+    ats: ashby
+    slug: revic
+    enabled: true
+  - name: "Zyphra"
+    ats: ashby
+    slug: zyphra
+    enabled: true
+  - name: "GigaML"
+    ats: ashby
+    slug: gigaml
+    enabled: true
+  - name: "WorkWeave"
+    ats: ashby
+    slug: workweave
+    enabled: true
+  - name: "Netic"
+    ats: ashby
+    slug: netic
+    enabled: true
+  - name: "PointOne"
+    ats: ashby
+    slug: PointOne
+    enabled: true
+  - name: "Arena Intelligence"
+    ats: ashby
+    slug: arena
+    enabled: true
+  - name: "Snorkel AI"
+    ats: greenhouse
+    slug: snorkelai
+    enabled: true
+  - name: "Persana AI"
+    ats: generic
+    slug: ""
+    enabled: true
+    note: "workatastartup.com/jobs/75299"
+  - name: "Credal.ai"
+    ats: generic
+    slug: ""
+    enabled: true
+  - name: "Confido"
+    ats: generic
+    slug: ""
+    enabled: true
+  - name: "Bloom"
+    ats: generic
+    slug: ""
+    enabled: true
+  - name: "Harper"
+    ats: generic
+    slug: ""
+    enabled: true
+    note: "YC W25"
+  - name: "Relace"
+    ats: generic
+    slug: ""
+    enabled: true
+  - name: "HumanSignal"
+    ats: generic
+    slug: ""
+    enabled: true
+    note: "Label Studio"
+  - name: "Retell"
+    ats: generic
+    slug: ""
+    enabled: true
+
+  # --- Tier 3/4: RevOps / GTM Ops / Growth at strong AI companies ---
+  - name: "Notion"
+    ats: ashby
+    slug: notion
+    enabled: true
+  - name: "Sierra"
+    ats: ashby
+    slug: Sierra
+    enabled: true
+  - name: "Perplexity"
+    ats: ashby
+    slug: perplexity
+    enabled: true
+  - name: "Baseten"
+    ats: ashby
+    slug: baseten
+    enabled: true
+  - name: "Fireworks AI"
+    ats: greenhouse
+    slug: fireworksai
+    enabled: true
+  - name: "Replit"
+    ats: ashby
+    slug: replit
+    enabled: true
+  - name: "Mintlify"
+    ats: ashby
+    slug: Mintlify
+    enabled: true
+  - name: "EliseAI"
+    ats: ashby
+    slug: eliseai
+    enabled: true
+  - name: "Decagon"
+    ats: ashby
+    slug: decagon
+    enabled: true
+  - name: "Gamma"
+    ats: ashby
+    slug: gamma
+    enabled: true
+  - name: "Harvey"
+    ats: ashby
+    slug: harvey
+    enabled: true
+    note: "already applied to one role; watch for new GTM seats"
+  - name: "Glean"
+    ats: greenhouse
+    slug: gleanwork
+    enabled: true
+    note: "SDR Field Ops / RevOps"
+  - name: "Sardine"
+    ats: ashby
+    slug: sardine
+    enabled: true
+    note: "already applied; watch for new seats"
+  - name: "Supabase"
+    ats: ashby
+    slug: supabase
+    enabled: true
+  - name: "HeyGen"
+    ats: greenhouse
+    slug: heygen
+    enabled: true
+
+  # --- Added 2026-07-02 from the candidate's sourcing batches (broadened: GTM/RevOps/DemandGen/Growth/MktgOps) ---
+  - name: "WorkOS"
+    ats: ashby
+    slug: workos
+    enabled: true
+    note: "already applied to 3 roles; watch for new seats"
+  - name: "Scrunch AI"
+    ats: ashby
+    slug: scrunch-ai
+    enabled: true
+  - name: "Scribe"
+    ats: ashby
+    slug: scribe
+    enabled: true
+  - name: "Outreach"
+    ats: lever
+    slug: outreach
+    enabled: true
+    note: "he runs Outreach.io — proof of work"
+  - name: "Roboflow"
+    ats: ashby
+    slug: roboflow
+    enabled: true
+  - name: "Dust"
+    ats: ashby
+    slug: dust
+    enabled: true
+  - name: "Skydio"
+    ats: ashby
+    slug: skydio
+    enabled: true
+  - name: "Anrok"
+    ats: ashby
+    slug: anrok
+    enabled: true
+    note: "near spec-match; Claude agents on GCP Cloud Run"
+  - name: "AirOps"
+    ats: ashby
+    slug: airops
+    enabled: true
+    note: "JD: vibe-code workflows"
+  - name: "Resolve AI"
+    ats: ashby
+    slug: "Resolve AI"
+    enabled: true
+  - name: "Graphon.AI"
+    ats: greenhouse
+    slug: graphonai
+    enabled: true
+  - name: "Backblaze"
+    ats: greenhouse
+    slug: backblaze
+    enabled: true
+    note: "GTM Developer; build with Claude/agentic"
+  - name: "Airtable"
+    ats: greenhouse
+    slug: airtable
+    enabled: true
+    note: "GTM Engineer; Claude + Clay + n8n; high comp"
+  - name: "Suger"
+    ats: lever
+    slug: suger
+    enabled: true
+    note: "'not a Salesforce admin role — build with AI'"
+  - name: "Honeycomb"
+    ats: greenhouse
+    slug: honeycomb
+    enabled: true
+  - name: "Webflow"
+    ats: greenhouse
+    slug: webflow
+    enabled: true
+    note: "Clay/n8n/MCP; Salesforce caveat (soft-neg)"
+  - name: "Turing"
+    ats: greenhouse
+    slug: turing
+    enabled: true
+  - name: "Moloco"
+    ats: greenhouse
+    slug: moloco
+    enabled: true
+  - name: "Mixpanel"
+    ats: greenhouse
+    slug: mixpanel
+    enabled: true
+  - name: "Forus"
+    ats: ashby
+    slug: forus
+    enabled: true
+    note: "NYC — confirm remote-US"
+  - name: "Suite Studios"
+    ats: ashby
+    slug: "Suite-Studios"
+    enabled: true
+  - name: "HopSkipDrive"
+    ats: greenhouse
+    slug: hopskipdrive
+    enabled: true
+  - name: "Carrot Fertility"
+    ats: greenhouse
+    slug: carrotfertility
+    enabled: true
+    note: "GTM Eng contract (6mo->FT); Claude Code/n8n/Clay"
+  - name: "Netomi"
+    ats: lever
+    slug: netomi
+    enabled: true
+  - name: "Capsa AI"
+    ats: ashby
+    slug: capsa
+    enabled: true
+    note: "NYC/London — confirm US-remote"
+  - name: "Blue Onion"
+    ats: generic
+    slug: ""
+    enabled: true
+    note: "YC; JD lists Claude/Cursor/Lovable"
+  - name: "Toast"
+    ats: generic
+    slug: ""
+    enabled: true
+    note: "careers.toasttab.com; MCP/Claude/LangChain/Clay"
+  - name: "AirOps BizOps / Abacum / Spreedly / CaptivateIQ"
+    ats: generic
+    slug: ""
+    enabled: true
+    note: "placeholder cluster — resolved via keyword discovery, not slug"

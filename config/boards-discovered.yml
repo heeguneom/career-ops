@@ -1,0 +1,9 @@
+# DISCOVERED board registry — auto-grown by seed-boards.mjs + the daily decide step (append-only, {ats,slug} rows).
+# The hand-curated registry (big-tech amazon/google/meta + workday host/site) is config/boards.yml — NEVER written by scripts.
+# enumerate-boards.mjs reads BOTH files (deduped). 5 discovered boards.
+boards:
+  - { ats: ashby, slug: "joinpogo" }
+  - { ats: ashby, slug: "truelogic" }
+  - { ats: ashby, slug: "withclutch" }
+  - { ats: lever, slug: "hhaexchange" }
+  - { ats: lever, slug: "liatrio" }

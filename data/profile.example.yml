@@ -1,0 +1,146 @@
+# === profile.example.yml ===
+# Copy this to `data/profile.yml` and fill in with your own details.
+# data/profile.yml is gitignored so your real info never gets committed.
+#
+# This file is the single source of truth the pipeline reads for who you are,
+# what you're targeting, and which resume archetypes to use.
+
+# === Identity ===
+name: "Your Name"
+email: "you@example.com"
+phone: "+1 555-555-5555"
+linkedin_url: "https://www.linkedin.com/in/your-handle/"
+portfolio_url: "https://github.com/your-handle/your-portfolio"
+location: "San Francisco, CA"
+work_preference: "flexible"          # e.g. prefers onsite-in-<metro> or Remote-US
+
+# === Location Preferences ===
+location_preferences:
+  keep:
+    - "<Your metro> (onsite / hybrid / remote all fine)"
+    - "Remote-US / work-from-anywhere-US (any HQ) as long as no in-person attendance is required outside your metro"
+  drop:
+    - "Any role requiring onsite/hybrid attendance OUTSIDE your metro (= relocation)"
+    - "Non-US locations"
+  note: "A role HQ'd elsewhere is fine ONLY if genuinely Remote-US eligible."
+
+# === Target (what kinds of roles to queue) ===
+target:
+  primary_role: "GTM Engineer"
+  secondary_roles:
+    - "GTM Engineer"
+    - "RevOps"
+    - "Growth Marketing"
+    - "Marketing Operations"
+    # ... add every title family you'd take
+  industries:
+    - "Applied AI"
+    - "Dev Tools"
+    - "B2B SaaS"
+  seniority: "mid-to-senior"
+  exclude_keywords:                  # auto-drop from the queue
+    - "Intern"
+    - "Junior"
+    - "New Grad"
+  soft_negatives:                    # keep but cap fit + add a caveat
+    - "requires deep Salesforce admin / Apex-LWC architecture"
+    - "core job is comp-plan / quota / territory design"
+  drop_if: "8+ years software engineering required, or a pure SWE role mislabeled as GTM"
+
+# === Signal Boost (bump fit when a JD names these) ===
+signal_boost:
+  strong:                            # +2 to +3
+    - "vibe coding"
+    - "Claude / Cursor / Lovable"
+    - "MCP servers"
+    - "build with AI agents / agentic workflows"
+    - "Clay"
+    - "n8n / Make / Zapier-class automation built in code"
+  moderate:                          # +1
+    - "AI-native / AI-first operating"
+    - "LLM APIs, tool use, RAG"
+    - "SEO / GEO / AEO"
+    - "sells to engineers / developer audience"
+    - "0-to-1 / founding / build from scratch"
+
+# === Compensation ===
+compensation:
+  target: "$180,000"
+  minimum: "$130,000"
+  currency: "USD"
+
+# === Skills (used to build the fit corpus + fill 'what you can claim') ===
+skills:
+  - "GTM Engineering"
+  - "RevOps / Marketing Ops"
+  - "Clay / Apollo / enrichment tooling"
+  - "SQL"
+  - "Next.js / React"
+  # ... your real skills
+
+# === Narrative (used by the resume + outreach prompts) ===
+narrative:
+  headline: "One-line positioning statement"
+  story: "2-3 sentence story of what you do and the proof behind it."
+  superpowers: "The 2-3 things you're unusually good at."
+
+# === Work History (source of truth for resumes) ===
+work_history:
+  - title: "Your Title"
+    company: "Company (one-line description)"
+    dates: "Start - Present"
+    highlights:
+      - "Quantified achievement 1"
+      - "Quantified achievement 2"
+
+# === Education ===
+education:
+  - degree: "BS, Field"
+    school: "University"
+    year: 2016
+
+# === Proof Points (the metrics you lead with) ===
+proof_points:
+  - "Headline metric 1"
+  - "Headline metric 2"
+
+# === Persona Modifiers ===
+persona:
+  recent_graduate: false
+  career_changer: false
+  international: false
+  gap_explanation: ""
+
+# === Resume Assets ===
+# Point these at wherever you keep your master resume markdown + the PDF builder.
+# Filenames must match the pattern Candidate-Resume-<Archetype>.md
+# (see find-resume.mjs / run-daily.sh — the whole pipeline keys off this token).
+resume_assets:
+  master_dir: "/Users/YOUR_USERNAME/path/to/resume-masters"
+  builder: "/Users/YOUR_USERNAME/path/to/resume-masters/build-pdf.mjs"
+  archetypes:
+    gtm_engineer: "Candidate-Resume-GTM-Engineer.md"
+    founding_gtm: "Candidate-Resume-Founding-GTM.md"
+    revops: "Candidate-Resume-RevOps.md"
+    demand_gen: "Candidate-Resume-DemandGen.md"
+
+# === Search behavior (optional — controls how the daily DECIDE step queues roles) ===
+# All optional. Omit or leave empty to skip a behavior. See CUSTOMIZATION.md.
+search:
+  queue_size: 25                  # target roles per run (also settable via QUEUE_SIZE env var)
+  learn_from_interviews: false    # if true, the DECIDE step boosts roles resembling ones that landed you interviews
+                                  #   (reads the interviews section of your tracker as revealed-preference data)
+  large_company_quota: 0          # reserve N queue slots for big/established-company roles even without a signal (0 = off)
+  priority_pins: []               # companies to always surface when they have in-target roles, e.g. ["notion", "stripe"]
+  priority_pin_slots: 3           # max roles to queue per pinned company
+  application_caps: []            # per-company caps, e.g. [{ company: "google", max: 3, window_days: 30 }]
+
+# === Discovery Sources (for keyword-driven sourcing beyond the watchlist) ===
+discovery:
+  ats_domains:
+    - "jobs.ashbyhq.com"
+    - "job-boards.greenhouse.io"
+    - "jobs.lever.co"
+    - "workatastartup.com"
+    - "ycombinator.com/companies"
+  daily_target: 30
