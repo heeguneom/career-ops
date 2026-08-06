@@ -36,7 +36,7 @@ Never generates from scratch. Tailors a real master archetype to the JD, renders
   named `Candidate-Resume-<Archetype>.md`. The DECIDE step picks whichever archetype best fits each role.
 - **Tailoring:** re-angle headline, summary, bullet emphasis/order, and skills to the JD.
   Keep ALL real facts/metrics/employers/dates/contact unchanged. Invent nothing. NEVER claim a tool you lack, re-angle honestly around your real stack.
-- **Render:** `node <your-builder>.mjs <file>.md compact` → one-page PDF. (A generic renderer is not bundled; supply your own or have the setup agent scaffold one, see [SETUP.md](SETUP.md).)
+- **Render:** a dependency-free renderer is **bundled** at `resume/build-pdf.mjs` (markdown → one-page PDF via headless Chrome). `node resume/build-pdf.mjs <file>.md compact`. See [resume/README.md](resume/README.md).
 - **Reuse:** if a matching `Candidate-Resume-<Company>.pdf` already exists and is on-target, reuse it.
 
 ### 3. Outreach engine (optional, off by default)
@@ -176,16 +176,16 @@ All search/domain values live in config, not code. Full guide: [CUSTOMIZATION.md
 **No — it's a working reference implementation, not a one-command install.** The code is complete and safe to run, but it was built around one person's stack, so a cloner has to supply a few things it deliberately does not ship:
 
 **You must provide:**
-1. **Your own resume masters + a PDF builder.** The `resume_assets.master_dir` + `build-pdf.mjs` referenced throughout are *not in this repo* (they're a separate personal renderer). You need a folder of `Candidate-Resume-<Archetype>.md` files and a script that renders one-page PDFs, or adapt the resume step to your own tooling.
+1. **Your resume content.** A PDF renderer (`resume/build-pdf.mjs`) and a sample master are **bundled** and work out of the box. You supply your own resume text as `resume/Candidate-Resume-<Archetype>.md` files (copy the example and edit). See [resume/README.md](resume/README.md).
 2. **[Claude Code](https://claude.com/claude-code) CLI** on your `PATH`. The judgment, resume, and packet steps fan out nested `claude -p` sessions. Without it, only the pure-node scraping/dedup pieces run.
-3. **Your profile + paths.** Copy `data/profile.example.yml` → `data/profile.yml`, and replace the `/Users/YOUR_USERNAME/...` placeholders. See [SETUP.md](SETUP.md).
+3. **Your profile + paths.** Copy `data/profile.example.yml` → `data/profile.yml` and `data/profile-truth.example.json` → `data/profile-truth.json`, and replace the `/Users/YOUR_USERNAME/...` placeholders. See [SETUP.md](SETUP.md). (Requires Google Chrome/Chromium for PDF rendering.)
 
 **Optional / degrades gracefully:**
 - **MCP servers** (Apollo, Crustdata, Semrush) power the outreach engine's contact-finding and company research. Absent, outreach falls back to WebSearch (LinkedIn only, no revealed email). Outreach is off by default anyway.
 - **macOS `launchd`** for scheduling (template included); on Linux, use cron to invoke `run-daily.sh`.
 - The scan step assumes public ATS posting APIs (Ashby/Greenhouse/Lever/etc.), which work anywhere.
 
-**Bottom line:** clone it to learn the pattern, lift the scraping/dedup/queue logic as-is, and expect to wire in your own resume renderer and Claude Code auth before the full pipeline runs end-to-end. It is a strong starting point, not a plug-and-play product.
+**Bottom line:** the scraping, dedup, queue, and PDF-rendering all work on clone. The two things you bring are **your resume content** (fill in the bundled example) and **Claude Code auth** (for the judgment/tailoring steps). Configure via the agent-guided setup and you're running end to end.
 
 ---
 

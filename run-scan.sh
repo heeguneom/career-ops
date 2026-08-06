@@ -13,8 +13,8 @@ CO_DIR="$HOME_DIR/career-ops"
 export PATH="$HOME_DIR/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 MODEL="claude-sonnet-5"
 VAULT="/Users/YOUR_USERNAME/.claude/reports/gtm-job-scans"
-BUILDER="/Users/YOUR_USERNAME/.claude/reports/resume-2026/build-pdf.mjs"
-RESUME_DIR="/Users/YOUR_USERNAME/.claude/reports/resume-2026"
+BUILDER="$CO_DIR/resume/build-pdf.mjs"          # bundled renderer (in this repo)
+RESUME_DIR="$CO_DIR/resume"                     # your master resumes live here (Candidate-Resume-<Archetype>.md)
 APPLICATIONS_MD="/Users/YOUR_USERNAME/.claude/reports/sf-ai-gtm-marketing-job-search-2026/APPLICATIONS.md"
 QUEUE_SIZE=30                                                             # daily apply-ready target
 

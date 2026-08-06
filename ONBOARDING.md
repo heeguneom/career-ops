@@ -42,10 +42,10 @@ If they share a resume, extract into `[name, email, linkedin_url, portfolio_url,
 **Batch F — Target companies** → `config/portals.yml`
 - Any specific companies to always watch? Add each as `{ ats: <ashby|greenhouse|lever|workday|...>, slug: <slug> }`. The slug is the company segment in its careers URL. Keyword discovery finds the rest, so this is optional.
 
-**Batch G — Resumes (the one real dependency)** → `[resume_assets]`
-- "Do you have (a) master resume markdown files and (b) a script that renders them to one-page PDFs?"
-  - If YES: set `resume_assets.master_dir` + `builder`, and make sure the master files are named `Candidate-Resume-<Archetype>.md` (or tell me your naming and I'll update the token consistently across `find-resume.mjs`, `prefill.mjs`, `run-daily.sh`).
-  - If NO: offer to scaffold minimal archetypes from the resume they shared in Phase 1 and a tiny generic `build-pdf.mjs` (Chrome-headless or Puppeteer). This is the gap between "reference code" and "runs end to end", do it if they want the full pipeline.
+**Batch G — Resumes** → `resume/` + `[resume_assets]`
+- A renderer (`resume/build-pdf.mjs`) and a sample master (`resume/Candidate-Resume-Example.md`) are already bundled and are the default `RESUME_DIR`. Confirm Chrome/Chromium is installed (the renderer needs it; `CHROME_PATH` overrides).
+- Turn the resume they shared in Phase 1 into one or more master files in `resume/`, named `Candidate-Resume-<Archetype>.md` (one per role family they target). Keep everything factual. List each under `resume_assets.archetypes` in `data/profile.yml`.
+- Verify by rendering one: `node resume/build-pdf.mjs resume/Candidate-Resume-<Archetype>.md compact`.
 
 **Batch H — Scheduling (optional)** → launchd/cron
 - Want it to run automatically? macOS → copy `com.example.career-ops-scan.plist.example` to `~/Library/LaunchAgents/`, fix paths, `launchctl load` it. Linux → add a cron line invoking `run-daily.sh`. Default: skip; run manually first.
@@ -70,7 +70,7 @@ If they share a resume, extract into `[name, email, linkedin_url, portfolio_url,
 2. Replace every `/Users/YOUR_USERNAME/...` placeholder in the repo with their real paths. The three external locations to set (see SETUP.md): resume `master_dir` + `builder`, the output/APPLY-TODAY dir (`CO_DIR` in the scripts), and the interview-tracker file (`sync-interview-tracker.sh`, optional).
    - Portable option: replace `/Users/YOUR_USERNAME/career-ops` with `$HOME/career-ops` in the shell scripts if they cloned to `~/career-ops`.
 3. Add their companies to `config/portals.yml`.
-4. If you scaffolded resumes, place the masters + `build-pdf.mjs` and point `resume_assets` at them.
+4. Place their master resume files in `resume/` (named `Candidate-Resume-<Archetype>.md`); the bundled `resume/build-pdf.mjs` renders them.
 
 ## Phase 3 — Validate (never submit)
 1. Dry run the scan if the script supports it (`./run-scan.sh --dry-run`) or do a Phase-0-only enumerate to confirm boards return live roles.

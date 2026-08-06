@@ -28,7 +28,7 @@ This was pulled from one machine, so several absolute paths are placeholders (`/
 
 | What | Where it's referenced | What to point it at |
 |---|---|---|
-| **Resume masters + PDF builder** | `data/profile.yml` → `resume_assets.master_dir` / `builder`; `run-daily.sh` (`RESUME_DIR`, `BUILDER`) | A folder of your master resume markdown files named `Candidate-Resume-<Archetype>.md`, plus a `build-pdf.mjs` that renders one-page PDFs. |
+| **Resume content** | `resume/` (bundled) + `data/profile.yml` → `resume_assets` | The renderer (`resume/build-pdf.mjs`) + a sample master are bundled and default to `resume/`. Add your own `resume/Candidate-Resume-<Archetype>.md` files (copy the example). Needs Chrome/Chromium. See [resume/README.md](resume/README.md). |
 | **Daily output / tracker dir** | `run-daily.sh`, `run-scan.sh` (`CO_DIR`, scan-output paths) | Wherever you want the daily `APPLY-TODAY` notes and queues written. |
 | **Interview tracker** | `sync-interview-tracker.sh` | Your `APPLICATIONS.md` tracker file (optional; only used by the sync step). |
 

@@ -112,17 +112,19 @@ persona:
   gap_explanation: ""
 
 # === Resume Assets ===
-# Point these at wherever you keep your master resume markdown + the PDF builder.
-# Filenames must match the pattern Candidate-Resume-<Archetype>.md
-# (see find-resume.mjs / run-daily.sh — the whole pipeline keys off this token).
+# A PDF renderer + example master are BUNDLED in this repo under resume/. By default the pipeline
+# uses resume/ (RESUME_DIR/BUILDER in the run scripts point there). Drop your own master resume
+# markdown files in resume/, named Candidate-Resume-<Archetype>.md — the whole pipeline keys off
+# that token (see find-resume.mjs). Rename the archetype keys below to your own resume variants;
+# they're just labels. See resume/README.md for the markdown format.
 resume_assets:
-  master_dir: "/Users/YOUR_USERNAME/path/to/resume-masters"
-  builder: "/Users/YOUR_USERNAME/path/to/resume-masters/build-pdf.mjs"
+  master_dir: "/Users/YOUR_USERNAME/career-ops/resume"          # bundled dir (contains build-pdf.mjs + Candidate-Resume-Example.md)
+  builder: "/Users/YOUR_USERNAME/career-ops/resume/build-pdf.mjs"
   archetypes:
-    gtm_engineer: "Candidate-Resume-GTM-Engineer.md"
-    founding_gtm: "Candidate-Resume-Founding-GTM.md"
-    revops: "Candidate-Resume-RevOps.md"
-    demand_gen: "Candidate-Resume-DemandGen.md"
+    example: "Candidate-Resume-Example.md"     # the bundled sample; replace with your own variants below
+    # gtm_engineer: "Candidate-Resume-GTM-Engineer.md"
+    # revops: "Candidate-Resume-RevOps.md"
+    # demand_gen: "Candidate-Resume-DemandGen.md"
 
 # === Search behavior (optional — controls how the daily DECIDE step queues roles) ===
 # All optional. Omit or leave empty to skip a behavior. See CUSTOMIZATION.md.
